@@ -1,0 +1,559 @@
+{
+    "geode": "6.1.0",
+    "gd": {
+        "win": "2.2091",
+        "android": "2.2091",
+        "mac": "2.2091",
+        "ios": "2.2091"
+    },
+    "id": "geekedgdplayer.click-guide-visualizer",
+    "name": "Click Guide Visualizer",
+    "version": "v0.10.0",
+    "developer": "GeekedGDPlayer",
+    "description": "Shows you where the clicks are before you get to them.",
+    "links": {
+        "source": "https://github.com/ohiorizzgod67mango-a11y/click-guide-visualizer"
+    },
+    "issues": {
+        "info": "Report bugs on the GitHub issues page.",
+        "url": "https://github.com/ohiorizzgod67mango-a11y/click-guide-visualizer/issues"
+    },
+    "tags": [
+        "gameplay",
+        "utility",
+        "offline",
+        "cheat"
+    ],
+    "settings": {
+        "visuals-title": {
+            "type": "title",
+            "name": "Look"
+        },
+        "show-guide": {
+            "type": "bool",
+            "default": true,
+            "name": "Show The Guide",
+            "description": "Master switch. Turn this off to hide everything."
+        },
+        "line-color": {
+            "type": "color",
+            "default": "#00FF9C",
+            "name": "Main Colour",
+            "description": "Colour of the bars and notes for player 1."
+        },
+        "player2-color": {
+            "type": "color",
+            "default": "#FF9628",
+            "name": "Player 2 Colour",
+            "description": "Colour used in dual parts."
+        },
+        "hold-color": {
+            "type": "color",
+            "default": "#00FF9C",
+            "name": "Hold Colour",
+            "description": "Colour of the long bars you hold down for."
+        },
+        "marker-color": {
+            "type": "color",
+            "default": "#FFFFFF",
+            "name": "Click Dot Colour",
+            "description": "Colour of the small dots that mark each click."
+        },
+        "judgement-line-color": {
+            "type": "color",
+            "default": "#FFFFFF",
+            "name": "Hit Line Colour",
+            "description": "Colour of the line you time your clicks against."
+        },
+        "indicator-opacity": {
+            "type": "float",
+            "default": 0.75,
+            "min": 0.0,
+            "max": 1.0,
+            "name": "Note Fade",
+            "description": "How see-through the notes and click dots are. Lower is fainter.",
+            "control": {
+                "slider-step": 0.05
+            }
+        },
+        "band-opacity": {
+            "type": "float",
+            "default": 0.55,
+            "min": 0.0,
+            "max": 1.0,
+            "name": "Bar Fade",
+            "description": "How see-through the bars drawn in the level are.",
+            "control": {
+                "slider-step": 0.05
+            }
+        },
+        "fill-opacity": {
+            "type": "float",
+            "default": 0.35,
+            "min": 0.0,
+            "max": 1.0,
+            "name": "Inside Fade",
+            "description": "How see-through the inside of every shape is. The outlines stay.",
+            "control": {
+                "slider-step": 0.05
+            }
+        },
+        "hold-opacity": {
+            "type": "float",
+            "default": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "name": "Hold Fade",
+            "description": "How see-through the long hold bars are. Nothing else changes.",
+            "control": {
+                "slider-step": 0.05
+            }
+        },
+        "border-opacity": {
+            "type": "float",
+            "default": 0.9,
+            "min": 0.0,
+            "max": 1.0,
+            "name": "Outline Fade",
+            "description": "How see-through the outlines are.",
+            "control": {
+                "slider-step": 0.05
+            }
+        },
+        "border-width": {
+            "type": "float",
+            "default": 1.5,
+            "min": 0.0,
+            "max": 10.0,
+            "name": "Outline Thickness",
+            "description": "How thick the outlines are.",
+            "control": {
+                "slider-step": 0.1
+            }
+        },
+        "line-opacity": {
+            "type": "float",
+            "default": 0.85,
+            "min": 0.0,
+            "max": 1.0,
+            "name": "Line Fade",
+            "description": "How see-through the lines are.",
+            "control": {
+                "slider-step": 0.05
+            }
+        },
+        "line-width": {
+            "type": "float",
+            "default": 0.8,
+            "min": 0.05,
+            "max": 10.0,
+            "name": "Line Thickness",
+            "description": "How thick the lines are.",
+            "control": {
+                "slider-step": 0.05
+            }
+        },
+        "show-player-line": {
+            "type": "bool",
+            "default": true,
+            "name": "Show Line At Player",
+            "description": "Draw a line where your player is right now."
+        },
+        "line-lead-units": {
+            "type": "float",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 600.0,
+            "name": "Move Line Ahead",
+            "description": "Push the line this far in front of your player.",
+            "control": {
+                "slider-step": 5.0
+            }
+        },
+        "line-lead-seconds": {
+            "type": "float",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 3.0,
+            "name": "Move Line Ahead (time)",
+            "description": "Push the line this many seconds in front of your player.",
+            "control": {
+                "slider-step": 0.05
+            }
+        },
+        "clip-bands-at-line": {
+            "type": "bool",
+            "default": false,
+            "name": "Cut Bars At The Line",
+            "description": "Hide the part of each bar that is behind the line."
+        },
+        "show-band-lines": {
+            "type": "bool",
+            "default": true,
+            "name": "Show Click Lines",
+            "description": "Draw a thin line inside each bar showing the exact click."
+        },
+        "cull-padding": {
+            "type": "float",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 2000.0,
+            "name": "Draw Distance",
+            "description": "How far off screen to keep drawing. Higher costs more performance.",
+            "control": {
+                "slider-step": 10.0
+            }
+        },
+        "show-accuracy": {
+            "type": "bool",
+            "default": true,
+            "name": "Show How Early Or Late",
+            "description": "Show a number after each click telling you how many frames off you were."
+        },
+        "show-clicks": {
+            "type": "bool",
+            "default": true,
+            "name": "Show Click Dots",
+            "description": "Show a dot at each click."
+        },
+        "marker-row": {
+            "type": "float",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "name": "Dot Height",
+            "description": "How high above the ground the dots sit.",
+            "control": {
+                "slider-step": 0.05
+            }
+        },
+        "marker-size": {
+            "type": "float",
+            "default": 7.0,
+            "min": 1.0,
+            "max": 60.0,
+            "name": "Click Dot Size",
+            "description": "How big the click dots are.",
+            "control": {
+                "slider-step": 0.5
+            }
+        },
+        "learn-trajectory": {
+            "type": "bool",
+            "default": true,
+            "name": "Learn From Your Runs",
+            "description": "Remember where you actually were, so the guide lines up better next try."
+        },
+        "predict-heights": {
+            "type": "bool",
+            "default": false,
+            "name": "Guess Your Height",
+            "description": "Work out how high you will be at each click instead of using a fixed height."
+        },
+        "show-path": {
+            "type": "bool",
+            "default": false,
+            "name": "Show Flight Path",
+            "description": "Draw the line your player will follow. Needs Guess Your Height on."
+        },
+        "show-wave-path": {
+            "type": "bool",
+            "default": false,
+            "name": "Show Wave Path",
+            "description": "Draw the exact line the wave takes from the macro, so you can see the whole zigzag before you reach it. Wave only."
+        },
+        "rhythm-title": {
+            "type": "title",
+            "name": "Rhythm Mode"
+        },
+        "rhythm-mode": {
+            "type": "bool",
+            "default": false,
+            "name": "Use Rhythm Mode",
+            "description": "Show a falling note column in the middle of the screen instead of drawing on the level."
+        },
+        "rhythm-hide-world-guide": {
+            "type": "bool",
+            "default": true,
+            "name": "Hide The Level Guide",
+            "description": "While rhythm mode is on, stop drawing bars on the level."
+        },
+        "rhythm-lead-time": {
+            "type": "float",
+            "default": 2.0,
+            "min": 0.25,
+            "max": 8.0,
+            "name": "How Far Ahead",
+            "description": "How many seconds of notes you can see. Lower means they fall faster.",
+            "control": {
+                "slider-step": 0.25
+            }
+        },
+        "rhythm-lane-x": {
+            "type": "float",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "name": "Column Left Or Right",
+            "description": "Where the column sits across the screen. 0.5 is the middle.",
+            "control": {
+                "slider-step": 0.02
+            }
+        },
+        "rhythm-lane-width": {
+            "type": "float",
+            "default": 220.0,
+            "min": 60.0,
+            "max": 700.0,
+            "name": "Column Width",
+            "description": "How wide the column is.",
+            "control": {
+                "slider-step": 10.0
+            }
+        },
+        "rhythm-hit-y": {
+            "type": "float",
+            "default": 0.5,
+            "min": 0.05,
+            "max": 0.95,
+            "name": "Hit Line Height",
+            "description": "Where the line you aim for sits. 0.5 is the middle of the screen.",
+            "control": {
+                "slider-step": 0.02
+            }
+        },
+        "rhythm-note-thickness": {
+            "type": "float",
+            "default": 5.0,
+            "min": 1.0,
+            "max": 40.0,
+            "name": "Note Thickness",
+            "description": "How thick each note line is. Thin shows the exact click frame. Notes thin out on their own when clicks are close together.",
+            "control": {
+                "slider-step": 1.0
+            }
+        },
+        "rhythm-lane-opacity": {
+            "type": "float",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "name": "Column Fade",
+            "description": "How see-through the column background is.",
+            "control": {
+                "slider-step": 0.05
+            }
+        },
+        "rhythm-hit-effects": {
+            "type": "bool",
+            "default": true,
+            "name": "Hit Animation",
+            "description": "Play a burst when you click instead of the note just vanishing."
+        },
+        "rhythm-hit-effect-time": {
+            "type": "float",
+            "default": 0.25,
+            "min": 0.05,
+            "max": 1.0,
+            "name": "Animation Length",
+            "description": "How long the burst lasts.",
+            "control": {
+                "slider-step": 0.05
+            }
+        },
+        "assist-title": {
+            "type": "title",
+            "name": "Assist (Cheat)"
+        },
+        "enable-cheats": {
+            "type": "bool",
+            "default": false,
+            "name": "Turn On Cheats",
+            "description": "Master switch for the cheat below. Off by default."
+        },
+        "assist-buffer-input": {
+            "type": "bool",
+            "default": false,
+            "name": "Hold Early Clicks",
+            "description": "If you click early, wait and fire it on the right frame. This is a cheat."
+        },
+        "assist-buffer-window": {
+            "type": "float",
+            "default": 0.25,
+            "min": 0.02,
+            "max": 1.0,
+            "name": "How Early To Allow",
+            "description": "The most time a click can be held for.",
+            "control": {
+                "slider-step": 0.01
+            }
+        },
+        "assist-show-window": {
+            "type": "bool",
+            "default": true,
+            "name": "Show The Window",
+            "description": "Shade the area where an early click will be held."
+        },
+        "gamemodes-title": {
+            "type": "title",
+            "name": "Turn On For"
+        },
+        "mode-cube": {
+            "type": "bool",
+            "default": true,
+            "name": "Cube"
+        },
+        "mode-ship": {
+            "type": "bool",
+            "default": true,
+            "name": "Ship"
+        },
+        "mode-ball": {
+            "type": "bool",
+            "default": true,
+            "name": "Ball"
+        },
+        "mode-ufo": {
+            "type": "bool",
+            "default": true,
+            "name": "UFO"
+        },
+        "mode-wave": {
+            "type": "bool",
+            "default": true,
+            "name": "Wave"
+        },
+        "mode-robot": {
+            "type": "bool",
+            "default": true,
+            "name": "Robot"
+        },
+        "mode-spider": {
+            "type": "bool",
+            "default": true,
+            "name": "Spider"
+        },
+        "mode-swing": {
+            "type": "bool",
+            "default": true,
+            "name": "Swing"
+        },
+        "tuning-title": {
+            "type": "title",
+            "name": "Sizes"
+        },
+        "line-thickness": {
+            "type": "float",
+            "default": 2.5,
+            "min": 0.1,
+            "max": 30.0,
+            "name": "Player Line Thickness",
+            "description": "How thick the line at your player is.",
+            "control": {
+                "slider-step": 0.1
+            }
+        },
+        "show-releases": {
+            "type": "bool",
+            "default": false,
+            "name": "Show Where To Let Go",
+            "description": "Mark where each hold ends, not just where it starts."
+        },
+        "macro-title": {
+            "type": "title",
+            "name": "Macro File"
+        },
+        "hotkeys-title": {
+            "type": "title",
+            "name": "Hotkeys"
+        },
+        "key-toggle": {
+            "type": "keybind",
+            "default": [
+                "G"
+            ],
+            "name": "Turn The Guide On And Off",
+            "description": "Flip the guide on or off without opening the menu.",
+            "category": "gameplay"
+        },
+        "key-prev-macro": {
+            "type": "keybind",
+            "default": [
+                "Q"
+            ],
+            "name": "Previous Macro",
+            "description": "Switch to the macro before this one in your library.",
+            "category": "gameplay"
+        },
+        "key-next-macro": {
+            "type": "keybind",
+            "default": [
+                "E"
+            ],
+            "name": "Next Macro",
+            "description": "Switch to the macro after this one in your library.",
+            "category": "gameplay"
+        },
+        "hotkey-popup-seconds": {
+            "type": "float",
+            "default": 1.6,
+            "min": 0.4,
+            "max": 5.0,
+            "name": "Popup Time",
+            "description": "How long the macro name stays on screen after you switch.",
+            "control": {
+                "slider-step": 0.2
+            }
+        },
+        "online-browsing": {
+            "type": "bool",
+            "default": false,
+            "name": "Find Macros Online",
+            "description": "Look up macros for the level you are playing from hyperbolus.net. Off by default. Turning this on contacts their server."
+        },
+        "online-auto-open": {
+            "type": "bool",
+            "default": false,
+            "name": "Search When Menu Opens",
+            "description": "Automatically look for macros when you open the Click Guide menu, instead of pressing Online.",
+            "enable-if": "online-browsing"
+        },
+        "macro-file": {
+            "type": "file",
+            "default": "Pick a macro file",
+            "name": "Pick A Macro",
+            "description": "Choose a macro file to show. The pause menu button is usually easier.",
+            "control": {
+                "filters": [
+                    {
+                        "description": "Macro files",
+                        "files": [
+                            "*.gdr",
+                            "*.gdr2",
+                            "*.json",
+                            "*.mhr"
+                        ]
+                    }
+                ]
+            }
+        },
+        "auto-align": {
+            "type": "bool",
+            "default": true,
+            "name": "Line Up Automatically",
+            "description": "Work out on its own how far off the macro is and correct it."
+        },
+        "auto-load-macro": {
+            "type": "bool",
+            "default": true,
+            "name": "Remember Last Macro",
+            "description": "Load the macro you used last time when the game starts."
+        },
+        "debug-log": {
+            "type": "bool",
+            "default": false,
+            "name": "Extra Logging",
+            "description": "Write more detail to the Geode log. For bug reports."
+        }
+    }
+}
