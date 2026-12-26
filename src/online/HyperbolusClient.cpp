@@ -81,7 +81,7 @@ bool writeBytes(std::filesystem::path const& path, ByteVector const& bytes, std:
 web::WebRequest baseRequest() {
     web::WebRequest request;
     request.userAgent(userAgent());
-    request.timeout(std::chrono::seconds(kRequestTimeoutSeconds));
+    request.timeout(asp::Duration::fromSecs(kRequestTimeoutSeconds));
     request.header("Accept", "application/json");
     return request;
 }

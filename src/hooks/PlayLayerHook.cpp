@@ -15,8 +15,8 @@ struct GuidePlayLayer : geode::Modify<GuidePlayLayer, PlayLayer> {
         std::shared_ptr<cgv::GuideController> controller = std::make_shared<cgv::GuideController>();
     };
 
-    bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
-        if (!PlayLayer::init(level, useReplay, dontCreateObjects)) return false;
+    bool init(GJGameLevel* level, bool useReplay) {
+        if (!PlayLayer::init(level, useReplay)) return false;
 
         cgv::SettingsCache::get().refresh();
         m_fields->controller->attach(this);
